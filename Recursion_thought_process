@@ -61,4 +61,7 @@ def backtrack(i,curr,total): #current will tell what candidates are in it,
 
 #while u put recursive calls inside a loop, the loop stops there and resume only when the recursion calls return and comes back to that frame.
 
-
+29 nov : before calling dfs, try to avoid 
+a dfs call by pruning, generally in grid
+when we run nr,nc for loop add conditions
+to stop the dfs call
