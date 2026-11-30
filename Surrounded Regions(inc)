@@ -1,0 +1,38 @@
+class Solution:
+    def solve(self, board: list[list[str]]) -> None:
+        """
+        Do not return anything, modify board in-place instead.
+        """
+        #maintain a data structure and add every '0' in it
+        #if u cant find any edge to the region take all those cells and mark
+        #it as x 
+
+        #how to 
+        directions = [(0,1),(0,-1),(1,0),(-1,0)]
+        def dfs(i,j,region,isTrue):
+            if i ==0 or i == len(board) or j == 0 or j == len(board[0]):
+                isTrue = False
+                return [region,isTrue]
+
+            for dr,dc in directions:
+                nr = i + dr
+                nc = j + dc
+
+                if 0<=nr<len(grid) and 0<=nr<len(grid[0]) and (i,j) not in visited and board[i][j] == "0":
+                    region.append((nr,nc))
+                    visited.append((nr,nc))
+                    dfs(nr,nc,region,isTrue)
+                    visited.remove((nr,nc))
+
+
+        for i in range(len(board)):
+            for j in range(len(board[0])):
+                if board[i][j] == "0":
+                    res = dfs(i,j,[],True)
+                    if res[1]:
+                        for p,q in region:
+                            board[p][q] == "X"
+                        region.clear()
+
+
+
