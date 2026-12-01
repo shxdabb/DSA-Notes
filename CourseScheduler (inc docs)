@@ -1,0 +1,39 @@
+class Solution:
+    def canFinish(self, numCourses: int, prerequisites: list[list[int]]) -> bool:
+        #fist convert the graph to adjaceny list
+        
+        # {0:[1],1:[2]}
+        #then detect for cycles
+        graph = {i:[] for i in range(numCourses)}
+        for i,j in prerequisites:
+            if i not in graph:
+                graph[i] = []
+            graph[i].append(j)
+            
+        path = set()
+        visited = set()
+
+        def dfs(node):
+            if node in path:
+                return True
+            if node in visited:
+                return False
+
+            path.add(node)
+            
+
+            for nei in graph[node]:
+                if dfs(nei):
+                    return True
+
+            path.remove(node)
+            visited.add(node)
+
+            return False   #{0:[1],1:[0],2:[]}
+
+
+        for i in range(numCourses):
+            if dfs(i):
+                return False
+
+        return True
