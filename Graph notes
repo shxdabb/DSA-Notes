@@ -1,0 +1,8 @@
+#in graphs we cant do operations as if we did in trees we cant call dfS(0) just like we did in dfs(root) because graph may have disconnected components so we need to traverse 
+over all of them and run our algos there
+
+
+#also for graph problems we may not have been given the graph everytime so we have to construct all the nodes possible in the graph itself like this
+graph = {i:[] for i in range(numCourses)} --> this is how we create nodes 
+
+Then fill in the nodes and connections as required by problem
