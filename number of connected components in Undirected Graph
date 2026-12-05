@@ -1,0 +1,7 @@
+#my idea was to run a dfs rxplore every node and and store them in visited and run a dfs over every node in the graph which is not in visited 
+i confused it with cycle detection shit in directed graph which involved use of parent and i was returning if i found any node in visited
+
+#insted gpt told to run a dfs only on the nodes which are not in visited thus it will ignore the parent like if 0 ->1 then i go to 1 which has node
+0 it will skip and move to 2, and if suppose i added the parent thing here like if nei == parent ignore it might work of 0 but if theres a cycle 
+0:[1,2],1:[0,2],2:[0,1],3:[4].4:[3] so it will run over 0 then 1 then goes to 2 then 0,1,2 added in set then it will reach 0 as nei which is not parent
+and is in visited so it will return forever from there not exploring 3 and 4
