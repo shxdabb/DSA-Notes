@@ -7,3 +7,10 @@ graph = {i:[] for i in range(numCourses)} --> this is how we create nodes
 
 Then fill in the nodes and connections as required by problem
    
+
+
+
+
+############################## DISJOINT SET UNION ################
+
+
