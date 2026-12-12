@@ -46,3 +46,28 @@ class Solution:
                 count+=1
         return n-count
 
+
+
+
+
+
+
+
+
+
+
+
+
+########################################## DIJKSTRA ALGORITHM #############################
+
+def shortest(self,node):
+   min_heap = heapq()
+   #create a graph
+   #add distance from source to graph[node] for now inf
+
+   while min_heap:
+      p,q = heapq.heappop(min_heap,(node,dist))
+      if q < dist[node]:
+         dist[node] = q
+         heapq.heappush(node,q)
+      
