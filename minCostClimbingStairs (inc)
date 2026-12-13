@@ -1,0 +1,20 @@
+#doc pending + revise
+```python
+class Solution:
+    def minCostClimbingStairs(self, cost: list[int]) -> int:
+        target = len(cost)
+        dp = {}
+        def dfs(i):
+            # if i > target:
+            #     return
+            if i >= target:
+                return 0 #we need to return 0 and total cost will be 
+                         #accumulated
+            if i in dp:
+                return dp[i]
+            dp[i] = cost[i] + min(dfs(i+1),dfs(i+2))
+
+            return dp[i]
+            
+
+        return min(dfs(0),dfs(1))
